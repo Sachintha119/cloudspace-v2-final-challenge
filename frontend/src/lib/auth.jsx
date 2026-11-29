@@ -4,23 +4,11 @@ import { decodeJwtPayload } from "./jwt.js";
 
 const AuthContext = createContext(null);
 
-const STORAGE_KEY = "erp.session";
-
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null); // { accessToken, refreshToken, user }
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      try {
-        const parsed = JSON.parse(stored);
-        setAccessToken(parsed.accessToken);
-        setSession(parsed);
-      } catch {
-        localStorage.removeItem(STORAGE_KEY);
-      }
-    }
     setReady(true);
   }, []);
 
@@ -36,7 +24,6 @@ export function AuthProvider({ children }) {
       },
     };
     setAccessToken(next.accessToken);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     setSession(next);
   }, []);
 
@@ -58,7 +45,6 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(() => {
     setAccessToken(null);
-    localStorage.removeItem(STORAGE_KEY);
     setSession(null);
   }, []);
 

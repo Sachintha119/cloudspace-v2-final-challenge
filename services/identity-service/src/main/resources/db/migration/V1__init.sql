@@ -21,11 +21,7 @@ CREATE TABLE users (
 
 CREATE INDEX idx_users_tenant_id ON users(tenant_id);
 
--- Default tenant + admin user for local/dev bootstrap.
--- Password is "Passw0rd!" (BCrypt hash) - change on first login in real deployments.
+-- Default tenant for local/dev bootstrap. Accounts must be created through
+-- the registration endpoint; no known credentials are shipped with the application.
 INSERT INTO tenants (id, name, slug) VALUES
     ('00000000-0000-0000-0000-000000000001', 'Default Tenant', 'default');
-
-INSERT INTO users (tenant_id, username, email, password_hash, roles) VALUES
-    ('00000000-0000-0000-0000-000000000001', 'admin', 'admin@example.com',
-     '$2b$10$iKzjnYwinMbS/tB4cP20ke.deXDrHColbdCQa2bxAvCf1Sthv4kTC', 'ROLE_ADMIN,ROLE_USER');

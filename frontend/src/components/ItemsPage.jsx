@@ -50,7 +50,7 @@ export default function ItemsPage({ notify, onOrderPlaced, searchTerm = "" }) {
       // them as separate services is the point of this phase - see README.
       const item = await api.createItem({ sku, name, description: description || null });
       await api.setPrice(item.id, Number(unitPrice));
-      notify("success", `Item ${sku} created`);
+      notify("success", `Item ${sku} created with zero stock. Receive stock through Procurement before ordering.`);
       form.reset();
       load();
     } catch (err) {
@@ -158,8 +158,15 @@ export default function ItemsPage({ notify, onOrderPlaced, searchTerm = "" }) {
 
 function ItemRow({ item, stock, price, onOrder }) {
   const [qty, setQty] = useState(1);
-  const available = stock?.quantityAvailable ?? null;
+  const available = stock ? Number(stock.quantityAvailable) : null;
+  const requestedQuantity = Number(qty);
   const hasPrice = price !== null;
+  const canOrder =
+    hasPrice &&
+    available !== null &&
+    Number.isFinite(requestedQuantity) &&
+    requestedQuantity >= 1 &&
+    requestedQuantity <= available;
 
   return (
     <tr className="table-row">
@@ -176,14 +183,21 @@ function ItemRow({ item, stock, price, onOrder }) {
           <input
             type="number"
             min="1"
+            max={available ?? undefined}
             value={qty}
             onChange={(e) => setQty(e.target.value)}
             className="input w-16 py-1"
           />
-          <button onClick={() => onOrder(item, qty)} disabled={!hasPrice} className="btn-secondary py-1">
+          <button
+            onClick={() => canOrder && onOrder(item, qty)}
+            disabled={!canOrder}
+            title={!hasPrice ? "Set a price before ordering" : available === 0 ? "Receive stock through Procurement before ordering" : "Requested quantity exceeds available stock"}
+            className="btn-secondary py-1"
+          >
             Order
           </button>
         </div>
+        {available === 0 && <p className="mt-1 text-xs text-amber-600">Receive stock in Procurement</p>}
       </td>
     </tr>
   );

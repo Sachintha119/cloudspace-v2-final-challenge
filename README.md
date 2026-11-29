@@ -151,15 +151,17 @@ Nobody expects all 11 containers in `docker-compose.yml` deployed in 90 minutes.
 
 Before judging starts at **03:30 PM**, replace the example rows below with the actual components from your locked diagram, fill in your live URLs, and push the updated `README.md` to your `main` branch so judges can check your live environment against your locked architecture:
 
-**Live Azure App URL:** `<INSERT_YOUR_LIVE_AZURE_APP_URL>`
+**Live Azure App URL:** Not deployed yet
 
-**Azure Resource Group:** `<INSERT_YOUR_ASSIGNED_RESOURCE_GROUP>`
+**Azure Resource Group:** Not assigned
 
 | Diagram Component | Status (`Built` / `Partly Built` / `Planned Only`) | Verification Notes |
 | :--- | :--- | :--- |
-| *Example: Container Registry & Compute* | Built | Image pushed via GitHub Actions; live endpoint responding |
-| *Example: Key Vault + Managed Identity* | Partly Built | Vault provisioned; DB/JWT secret fetched at runtime |
-| *Example: Multi-AZ Database & Event Streaming* | Planned Only | Documented in architecture & notes sheet |
+| Container builds and CI | Partly Built | GitHub Actions builds the frontend and all Java services. |
+| API gateway and frontend | Planned Only | No Azure container deployment or live URL is currently configured. |
+| Azure database/private networking | Planned Only | Docker PostgreSQL is available locally only. |
+| Key Vault + Managed Identity | Planned Only | Secrets are environment variables; Azure integration is not configured. |
+| Event streaming | Planned Only | Docker Kafka is available locally; Azure Event Hubs is not deployed. |
 
 **Important:** Judges will review your locked `architecture/` files and verify your live Azure Portal resources and GitHub repository during Q&A. Claiming a component is `Built` when it is not deployed or misconfigured will result in point deductions.
 
